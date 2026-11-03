@@ -1657,4 +1657,5 @@ This string is used as top level xml/yml node tag when the object is saved to a 
      Sets the type (int, real or string) and value of the previously created node.',1,'double'],
 ['FileNode','string','',1,'string'],
 ['FileNode','mat','',1,'Mat'],
+['','getBuildInformation','Returns the build information for the installed OpenCV library.',0,'String'],
 );
