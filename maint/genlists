@@ -63,6 +63,13 @@ chdir $old_dir or die "chdir: $!";
 }
 
 my %force = map +($_=>1), qw(
+  cv.getBuildInformation
+  cv.getVersionString
+  cv.getVersionMajor
+  cv.getVersionMinor
+  cv.getVersionRevision
+  cv.getTickCount
+  cv.getTickFrequency
   cv.batchDistance
   cv.sum
   cv.wrapperEMD
