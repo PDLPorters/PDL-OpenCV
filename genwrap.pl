@@ -41,9 +41,11 @@ cw_error cw_Mat_pdlDims(MatWrapper *wrapper, int *t, ptrdiff_t *l, ptrdiff_t *c,
  )
 }
 cw_error cw_Mat_copyDataTo(MatWrapper *self, void *data, ptrdiff_t bytes) {
- ptrdiff_t shouldbe = self->held.elemSize() * self->held.cols * self->held.rows;
- SHOULDBE_CHECK(bytes, shouldbe)
- TRY_WRAP( memmove(data, self->held.ptr(), bytes); )
+ TRY_WRAP(
+  ptrdiff_t shouldbe = self->held.elemSize() * self->held.cols * self->held.rows;
+  SHOULDBE_CHECK(bytes, shouldbe)
+  memmove(data, self->held.ptr(), bytes);
+ )
 }
 cw_error cw_String_c_str(const char **ptr, StringWrapper *self) {
  TRY_WRAP( *ptr = self->held.c_str(); )
