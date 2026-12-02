@@ -127,6 +127,34 @@ e.g. C<PDL::OpenCV::Imgproc::Subdiv2D::PTLOC_VERTEX>.
 EOPM
 
 pp_addpm ({At=>'Bot'},<<'EOPM');
+
+=head1 MAINTENANCE
+
+If the user wants to add additional OpenCV functions and classes
+to the automatic wrapper generator scripts, the user must optionally
+edit the F<maint/genlists> script, specifically the C<%force> hash
+with additional functions, and/or optionally, add a header file to
+F<maint/headers.txt> for the automatic generation of function
+wrappers from those headers. If the headers are in a module in
+OpenCV, the user may have to declare the module in F<maint/headers.txt>
+to include it.
+
+To run and auto-generate the wrapper scripts the user must do the
+following in order, one level up from the repository code, as shown
+below:
+
+  git clone https://github.com/opencv/opencv.git opencv
+  cd opencv
+  git checkout 4.5.0 ## or whatever 4.x.0 version you want to try
+  cd ../PDL-OpenCV
+  perl ./maint/genlists all
+  perl Makefile.PL
+  make
+  make test
+
+The developer must add tests for any new functions they add to the
+C<%force> hash in the F<maint/genlists> script.
+
 =head1 BUGS
 
 Please report bugs at L<https://github.com/PDLPorters/PDL-OpenCV/issues>,
