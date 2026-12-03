@@ -21,8 +21,10 @@ use PDL::OpenCV::Objdetect;
 
 my $cc = PDL::OpenCV::CascadeClassifier->new;
 my $CC_DIR = '';
-my ($loaded) = $cc->load($CC_DIR.'/haarcascades/haarcascade_frontalface_alt.xml') if $CC_DIR;
-die "Failed to load" if $CC_DIR and !$loaded;
+if ($CC_DIR) {
+  my ($loaded) = $cc->load($CC_DIR.'/haarcascades/haarcascade_frontalface_alt.xml');
+  die "Failed to load" if $CC_DIR and !$loaded;
+}
 
 my $vfile='t/frames.avi';
 my $vc = PDL::OpenCV::VideoCapture->new;
