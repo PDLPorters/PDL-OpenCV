@@ -301,11 +301,12 @@ EOF
 }
 
 sub gen_const {
-  my ($text, $args) = @_;
+  my ($text, $args, $ret) = @_;
   (my $funcname = $text) =~ s#cv::##;
   $funcname =~ s#::#_#g;
-  my $t = "int cw_const_$funcname(@{[$args || '']})";
-  ("$t;\n", "$t { return (int)$text@{[$args ? '('.join(',',map +(split ' ')[-1], split /\s*,\s*/, $args).')' : '']}; }\n");
+  $ret = 'int' unless defined $ret;
+  my $t = "$ret cw_const_$funcname(@{[$args || '']})";
+  ("$t;\n", "$t { return ($ret)$text@{[$args ? '('.join(',',map +(split ' ')[-1], split /\s*,\s*/, $args).')' : '']}; }\n");
 }
 
 sub gen_chfiles {

@@ -23,6 +23,10 @@ my $tick_count = long PDL::OpenCV::getTickCount();
 isa_ok $tick_count, 'PDL', 'has valid OpenCV tick count';
 my $tick_freq = float PDL::OpenCV::getTickFrequency();
 isa_ok $tick_freq, 'PDL', 'has valid OpenCV tick frequency';
+is sprintf("%0.07f", PDL::OpenCV::CV_PI), '3.1415927', "PI is a double";
+is sprintf("%0.07f", PDL::OpenCV::CV_2PI), '6.2831853', "2PI is a double";
+is sprintf("%0.07f", PDL::OpenCV::CV_LOG2), '0.6931472', "LOG2 is a double";
+
 is_deeply [map $_->sclr, (minMaxLoc $slice)[0..1]], [0,74],'minMaxIdx';
 is PDL::OpenCV::CV_8UC3(), 16, 'depth constant';
 is COLOR_GRAY2RGB, 8, 'colour-conversion constant exported';
