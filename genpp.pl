@@ -418,13 +418,14 @@ sub genconsts {
   while (!eof $consts) {
     chomp(my $line = <$consts>);
     $line =~ s/^cv:://;
-    my ($text, $args) = split /\|/, $line;
+    my ($text, $args, $ret) = split /\|/, $line;
+    $ret = 'int' unless defined $ret;
     pp_add_exported($text) if $text !~ /(.*)::/;
     my $pkgsuff = $1 || '';
     $pkgsuff2defs{$pkgsuff} ||= ['',''];
     $pkgsuff2defs{$pkgsuff}[1] .= "=item PDL::OpenCV$last\::$text(@{[$args || '']})\n\n";
     $text =~ s/::/_/g;
-    $pkgsuff2defs{$pkgsuff}[0] .= "\nint cw_const_$text(@{[$args || '']})\n";
+    $pkgsuff2defs{$pkgsuff}[0] .= "\n$ret cw_const_$text(@{[$args || '']})\n";
   }
   my $pod = "=head1 CONSTANTS\n\n=over\n\n";
   for my $key (sort keys %pkgsuff2defs) {
