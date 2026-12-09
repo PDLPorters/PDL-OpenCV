@@ -42,7 +42,8 @@ cw_error cw_Mat_pdlDims(MatWrapper *wrapper, int *t, ptrdiff_t *l, ptrdiff_t *c,
 }
 cw_error cw_Mat_copyDataTo(MatWrapper *self, void *data, ptrdiff_t bytes) {
  TRY_WRAP(
-  ptrdiff_t shouldbe = self->held.elemSize() * self->held.cols * self->held.rows;
+  ptrdiff_t shouldbe = self->held.dims <= 0 ? 0 :
+   self->held.elemSize() * self->held.cols * self->held.rows;
   SHOULDBE_CHECK(bytes, shouldbe)
   memmove(data, self->held.ptr(), bytes);
  )
