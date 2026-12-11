@@ -29,7 +29,7 @@ use PDL::OpenCV::Highgui;
 $cap = PDL::OpenCV::VideoCapture->new4(0);
 $lsd = PDL::OpenCV::LineSegmentDetector->new;
 ($facedata) = grep -f, map "$_/haarcascades/haarcascade_frontalface_alt.xml",
-  qw(/usr/share/opencv4 /usr/local/share/opencv4);
+  qw(/usr/share/opencv4 /usr/local/share/opencv4 /opt/homebrew/opt/opencv@4/share/opencv4);
 $cc = $facedata ? PDL::OpenCV::CascadeClassifier->new2($facedata) : undef;
 |],
 
@@ -44,13 +44,17 @@ while (1) {
   last if !$res;
   $image = $image->slice(',-1:0') if $mirror;
   $gray = cvtColor($image, COLOR_BGR2GRAY);
+  $image = $image->float / 256;
   if ($showlines) {
     ($lines) = $lsd->detect($gray);
     $lsd->drawSegments($image, $lines) if !$lines->isempty;
   }
   if ($cc and $face) {
     ($objects) = $cc->detectMultiScale(equalizeHist($gray));
-    rectangle2($image, $objects, [0,255,255,0]); # broadcasting
+    if (!$objects->isempty) {
+      # not broadcasting as `img` is I/O
+      rectangle2($image, $_, [0,255,255,0]) for $objects->dog;
+    }
   }
   imshow 'frame', $image;
   $key = waitKey(1) & 0xFF;
