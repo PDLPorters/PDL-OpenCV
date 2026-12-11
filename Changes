@@ -1,3 +1,5 @@
+- fix t/videocapture.t to not ask question with inconsistent answers (#10) - thanks @goosh-gh for report
+
 0.002 2026-12-11
 - now barfs if `undef` given when no default value
 - add MAINTENANCE docs, utility functions - thanks @vikasnkumar
