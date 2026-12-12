@@ -17,6 +17,7 @@ $hash{LIBS}[0] .= $libs;
 $hash{INC} .= " $inc";
 $hash{OBJECT} .= join ' ', '', map $_.'$(OBJ_EXT)', qw(wraplocal);
 $hash{PM}{'Demo.pm'} = '$(INST_LIB)/PDL/Demos/OpenCV.pm';
+$hash{PM}{'Vision.pm'} = '$(INST_LIB)/PDL/ML/Vision/OpenCV.pm';
 
 use ExtUtils::CppGuess;
 my $guess = ExtUtils::CppGuess->new;

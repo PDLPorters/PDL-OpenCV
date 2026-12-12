@@ -32,6 +32,7 @@ opencv.pd
 README
 submodmf.pl
 t/frames.avi
+t/ml_vision.t
 t/opencv_basic.t
 t/qrcode.png
 t/qrcode.t
@@ -48,3 +49,4 @@ Videoio/constlist.txt
 Videoio/funclist.pl
 Videoio/Makefile.PL
 Videoio/module.pd
+Vision.pm
