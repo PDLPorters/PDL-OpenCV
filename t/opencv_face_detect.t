@@ -9,21 +9,39 @@ use PDL::OpenCV::Imgproc;
 use PDL::OpenCV::Imgcodecs;
 use PDL::OpenCV::Objdetect;
 use Alien::OpenCV;
+use File::Spec;
 
-my $sep = ($^O =~ /win32/) ? '\\' : '/';
-my @includes = grep { /${sep}include${sep}opencv4/ } split/-I/, Alien::OpenCV->cflags;
-my $haarcascade_frontalface_alt;
-
-foreach my $inc (@includes) {
-    my $prefix = $1 if $inc =~ /^(.*)${sep}include${sep}opencv4/;
-    next unless defined $prefix;
-    $haarcascade_frontalface_alt = join($sep, $prefix, qw(share opencv4 haarcascades haarcascade_frontalface_alt.xml));
-    last if -e $haarcascade_frontalface_alt;
+my @share_dirs = ();
+my $alien_share_dir = Alien::OpenCV->share_dir;
+push @share_dirs, $alien_share_dir if defined $alien_share_dir and -e $alien_share_dir;
+unless (@share_dirs) {
+    my @includes = grep { /[\\\/]include[\\\/]opencv4/ } split/-I/, Alien::OpenCV->cflags;
+    foreach my $inc (@includes) {
+        my @dirs = File::Spec->splitdir($inc);
+        pop @dirs;#remove opencv4
+        pop @dirs;#remove include
+        push @dirs, 'share';
+        ## handle both Linux and MacOS variants
+        my $share_opencv4 = File::Spec->catdir(@dirs, 'opencv4');
+        push @share_dirs, $share_opencv4 if -e $share_opencv4;
+        my $share_data = File::Spec->catdir(@dirs, 'data');
+        push @share_dirs, $share_opencv4 if -e $share_data;
+    }
 }
+my $haarcascade_frontalface_alt;
+foreach my $share_dir (@share_dirs) {
+    my $xml_file = File::Spec->catfile($share_dir, 'haarcascades', 'haarcascade_frontalface_alt.xml');
+    if (-e $share_dir and -e $xml_file) {
+        $haarcascade_frontalface_alt = $xml_file;
+        note "Found haarcascade_frontalface_alt.xml in $share_dir as $xml_file";
+        last;
+    }
+}
+
 my $lena = 't/lena.jpg';
 SKIP: {
-    skip "Cannot find $haarcascade_frontalface_alt" unless -e $haarcascade_frontalface_alt;
-    skip "Cannot find $lena" unless -e $lena;
+    skip "Cannot find haarcascade_frontalface_alt.xml" unless (defined $haarcascade_frontalface_alt and -e $haarcascade_frontalface_alt);
+    skip "Cannot find $lena" unless (defined $lena and -e $lena);
     my $img = PDL::OpenCV::Imgcodecs::imread($lena);
     isa_ok $img, 'PDL', "$lena was loaded as a PDL";
     ## even though we load PDL::OpenCV::Objdetect, the CascadeClassifier is in PDL::OpenCV

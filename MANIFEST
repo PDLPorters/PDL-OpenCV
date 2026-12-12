@@ -32,7 +32,9 @@ opencv.pd
 README
 submodmf.pl
 t/frames.avi
+t/lena.jpg
 t/opencv_basic.t
+t/opencv_face_detect.t
 t/qrcode.png
 t/qrcode.t
 t/tracking.t
