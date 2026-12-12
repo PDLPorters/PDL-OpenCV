@@ -5,8 +5,8 @@ use warnings;
 use Carp qw(croak);
 use Exporter 'import';
 use PDL::LiteF;
-use PDL::OpenCV::Imgcodecs;
-use PDL::OpenCV::Imgproc;
+use PDL::OpenCV::Imgcodecs ();
+use PDL::OpenCV::Imgproc ();
 
 our $VERSION = '0.001';
 
@@ -20,18 +20,18 @@ our @EXPORT_OK = qw(
 );
 
 my %INTERP = (
-    nearest  => &PDL::OpenCV::Imgproc::INTER_NEAREST,
-    linear   => &PDL::OpenCV::Imgproc::INTER_LINEAR,
-    cubic    => &PDL::OpenCV::Imgproc::INTER_CUBIC,
-    area     => &PDL::OpenCV::Imgproc::INTER_AREA,
-    lanczos4 => &PDL::OpenCV::Imgproc::INTER_LANCZOS4,
+    nearest  => PDL::OpenCV::Imgproc::INTER_NEAREST(),
+    linear   => PDL::OpenCV::Imgproc::INTER_LINEAR(),
+    cubic    => PDL::OpenCV::Imgproc::INTER_CUBIC(),
+    area     => PDL::OpenCV::Imgproc::INTER_AREA(),
+    lanczos4 => PDL::OpenCV::Imgproc::INTER_LANCZOS4(),
 );
 
 sub imread {
     my ($path, $flags) = @_;
     croak 'imread requires an existing file path'
         unless defined $path && -f $path;
-    $flags //= &PDL::OpenCV::Imgcodecs::IMREAD_COLOR;
+    $flags //= PDL::OpenCV::Imgcodecs::IMREAD_COLOR();
     return PDL::OpenCV::Imgcodecs::imread($path, $flags);
 }
 
