@@ -21,12 +21,17 @@ unless (@share_dirs) {
         my @dirs = File::Spec->splitdir($inc);
         pop @dirs;#remove opencv4
         pop @dirs;#remove include
-        push @dirs, 'share';
-        ## handle both Linux and MacOS variants
-        my $share_opencv4 = File::Spec->catdir(@dirs, 'opencv4');
-        push @share_dirs, $share_opencv4 if -e $share_opencv4;
-        my $share_data = File::Spec->catdir(@dirs, 'data');
-        push @share_dirs, $share_opencv4 if -e $share_data;
+        ## these variants are relative to the include folder's parent
+        my @subdirs = (
+            ['share', 'opencv4'], #linux, macos homebrew
+            ['share', 'data'], #possible variant
+            ['libexec', 'opencv4', 'share', 'data'], #macos macports
+        );
+        foreach my $sdir (@subdirs) {
+            next unless (ref $sdir eq 'ARRAY' and scalar(@$sdir));
+            my $share_dir = File::Spec->catdir(@dirs, @$sdir);
+            push @share_dirs, $share_dir if -e $share_dir;
+        }
     }
 }
 my $haarcascade_frontalface_alt;
