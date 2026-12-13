@@ -12,7 +12,8 @@ use Alien::OpenCV;
 use File::Spec;
 
 my @share_dirs = ();
-my $alien_share_dir = Alien::OpenCV->share_dir;
+my $alien_share_dir;
+$alien_share_dir = Alien::OpenCV->share_dir if Alien::OpenCV->can('share_dir');
 push @share_dirs, $alien_share_dir if defined $alien_share_dir and -e $alien_share_dir;
 unless (@share_dirs) {
     my @includes = grep { /[\\\/]include[\\\/]opencv4/ } split/-I/, Alien::OpenCV->cflags;
